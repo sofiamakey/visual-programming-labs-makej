@@ -1,0 +1,130 @@
+{
+  "name": "Makey II-241 | 03 if",
+  "nodes": [
+    {
+      "id": "0fbf0da5-af73-4723-93b0-cb13e0d5e52e",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "a32b8074-10eb-4492-8b72-d317cd72960b",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const values = [2, 4, 6]; let sum = 0; for (const v of values) { sum += v; } const result = {student: 'Makey', group: 'ИИ-241', sum}; if (sum > 10) { result.payload = 'high'; } else { result.payload = 'low'; } return [{json: result}];"
+      }
+    },
+    {
+      "id": "6295e9cc-ae6b-40f5-9600-68f6a756b920",
+      "name": "IF",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b94a5a26-08ba-4685-8551-3f13acbbbf56",
+              "leftValue": "={{ $json.payload }}",
+              "rightValue": "high",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "2fd8fde6-e427-4a4f-a32c-f08531d4e879",
+      "name": "True",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "ba9aaf00-74c5-4c2b-b293-46a31bd89a89",
+      "name": "False",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        720,
+        200
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "IF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF": {
+      "main": [
+        [
+          {
+            "node": "True",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "False",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
