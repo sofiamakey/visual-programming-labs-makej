@@ -1,0 +1,76 @@
+{
+  "name": "Makey II-241 | 09 redis",
+  "nodes": [
+    {
+      "id": "7be11bde-5a1c-4b11-bca7-3a6d58dc8891",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "392cfc88-b27d-4571-8d7a-ce85cd97ef91",
+      "name": "Redis Set",
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "operation": "set",
+        "key": "makey",
+        "value": "Makey II-241",
+        "keyType": "string"
+      }
+    },
+    {
+      "id": "ece85dbc-4b31-43e8-a1b9-91b06d28f1de",
+      "name": "Redis Get",
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "operation": "get",
+        "key": "makey",
+        "propertyName": "payload",
+        "keyType": "string"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Redis Set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis Set": {
+      "main": [
+        [
+          {
+            "node": "Redis Get",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

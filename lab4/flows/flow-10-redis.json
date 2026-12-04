@@ -1,0 +1,97 @@
+{
+  "name": "Makey II-241 | 10 redis",
+  "nodes": [
+    {
+      "id": "63da9ba2-d25f-4e27-b3a6-d8db911999d1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "7357a7a0-7e7a-4b12-aa11-43f9193dca30",
+      "name": "Redis Delete",
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "operation": "delete",
+        "key": "makey"
+      }
+    },
+    {
+      "id": "116e592d-6854-44e3-9b30-4e0484cd02a9",
+      "name": "Redis Exists",
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "operation": "keys",
+        "keyPattern": "makey",
+        "getValues": false
+      }
+    },
+    {
+      "id": "a831b89a-b0a1-4fc1-9ec1-0137c68cc171",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return [{json:{raw:$input.all().map(i=>i.json)}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Redis Delete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis Delete": {
+      "main": [
+        [
+          {
+            "node": "Redis Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis Exists": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
