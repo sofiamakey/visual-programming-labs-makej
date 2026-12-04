@@ -1,0 +1,11 @@
+name,technology,active,power
+Ender 3 V2,FDM,true,200
+Prusa MK4,FDM,true,225
+Bambu A1,FDM,true,250
+Bambu P1S,FDM,true,275
+Anycubic Kobra 2,FDM,true,300
+Creality K1,FDM,true,325
+Elegoo Neptune 4,FDM,true,350
+Prusa MINI,FDM,true,375
+Ender 3 S1,FDM,true,400
+Qidi X Plus 3,FDM,true,425
