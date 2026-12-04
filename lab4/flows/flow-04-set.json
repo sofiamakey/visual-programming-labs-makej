@@ -1,0 +1,92 @@
+{
+  "name": "Makey II-241 | 04 set",
+  "nodes": [
+    {
+      "id": "46f6c835-2067-4ab9-8944-0722c913b622",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "54f15611-3091-4f75-a865-d113630574f2",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "183bf1be-d1e6-4927-b616-3038564518d7",
+              "name": "topic",
+              "value": "lab4/makey/fields",
+              "type": "string"
+            },
+            {
+              "id": "cde59fff-09ec-45d6-b3c3-91acb37842c3",
+              "name": "timestamp",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "2313d866-cd28-457a-a817-02e2b88c5e29",
+              "name": "payload",
+              "value": "Makey ИИ-241",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "9e43162a-4594-4979-ae2d-a57f0f5c817b",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all();"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
